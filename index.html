@@ -17,14 +17,21 @@ p.sub{text-align:center;color:#ccc;margin:16px 0 22px;line-height:1.5}
 .paises{text-align:center;color:#777;margin:14px 0 26px}
 .card{background:#1c1c1c;border-radius:16px;padding:18px;margin-bottom:12px}
 .card b{font-size:19px}.card p{color:#ccc;margin-top:4px;line-height:1.4}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:10}
 .caja{background:#1c1c1c;width:100%;max-width:400px;border-radius:18px;padding:22px}
 .caja h2{font-size:24px;margin-bottom:8px}.caja p{color:#ccc;margin-bottom:14px}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-bottom:10px;font-size:16px}
 .cerrar{background:none;border:0;color:#aaa;font-size:16px;margin-top:10px;width:100%;cursor:pointer}
+.perfil{background:#1c1c1c;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.foto{width:70px;height:70px;border-radius:50%;background:#ff2a7a;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.perfil b{font-size:19px}.perfil p{color:#ccc;margin:4px 0}
+.btn-chat{background:#ff2a7a;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:900;margin-top:6px;cursor:pointer}
+#perfiles{display:none}
+#chat{display:none;position:fixed;inset:0;background:#111;padding:20px;z-index:20}
 </style>
 </head>
 <body>
+<div id="inicio">
 <header><div class="logo">Citas <span>Discretas</span></div><button class="btn-rosa" onclick="abrir()">Entrar</button></header>
 <h1>Conocé gente<br><span>discreta cerca tuyo</span></h1>
 <p class="sub">Solo mayores de 18. Sin nombre real. Sin que se vea en tu muro. Vos elegís con quién hablar.</p>
@@ -34,6 +41,17 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #444;backgroun
 <div class="card"><b>🔒 Privado de verdad</b><p>Usás apodo, ocultás tu foto hasta que vos quieras, y podés borrar tu cuenta en 1 click.</p></div>
 <div class="card"><b>💬 Chat privado</b><p>Hablás adentro de la web, sin dar tu WhatsApp de una.</p></div>
 <div class="card"><b>📍 Cerca tuyo</b><p>Filtrás por ciudad: San Francisco, Córdoba, Rosario, Buenos Aires y más.</p></div>
+</div>
+
+<div id="perfiles">
+<header><div class="logo">Citas <span>Discretas</span></div><button class="btn-rosa" onclick="location.reload()">Salir</button></header>
+<h1 style="font-size:32px;margin-bottom:16px">Perfiles cerca tuyo</h1>
+<div class="perfil"><div class="foto">👩</div><div><b>Vale, 27</b><p>San Francisco, Córdoba • A 2 km • En línea</p><button class="btn-chat" onclick="abrirChat('Vale')">💬 Hablar</button></div></div>
+<div class="perfil"><div class="foto">👩</div><div><b>Cami, 31</b><p>Córdoba Capital • A 45 km • En línea</p><button class="btn-chat" onclick="abrirChat('Cami')">💬 Hablar</button></div></div>
+<div class="perfil"><div class="foto">👩</div><div><b>Sofi, 24</b><p>Rosario • A 180 km • Hace 5 min</p><button class="btn-chat" onclick="abrirChat('Sofi')">💬 Hablar</button></div></div>
+<div class="perfil"><div class="foto">👩</div><div><b>Martu, 29</b><p>Buenos Aires • A 500 km • En línea</p><button class="btn-chat" onclick="abrirChat('Martu')">💬 Hablar</button></div></div>
+<p style="text-align:center;color:#888;margin-top:10px">Más perfiles se desbloquean cuando completás tu perfil.</p>
+</div>
 
 <div id="modal"><div class="caja">
 <h2>Creá tu cuenta gratis</h2>
@@ -41,13 +59,18 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #444;backgroun
 <input placeholder="Tu apodo">
 <input placeholder="Tu email">
 <input type="password" placeholder="Creá una contraseña">
-<button class="btn-grande" onclick="alert('¡Listo! Tu cuenta fue creada. Ahora ya podés ver perfiles.')">CREAR MI CUENTA</button>
+<button class="btn-grande" onclick="entrar()">CREAR MI CUENTA</button>
 <button class="cerrar" onclick="cerrar()">Cerrar</button>
 </div></div>
+
+<div id="chat"><h2 id="chatNombre" style="margin-bottom:12px">Chat</h2><div style="background:#1c1c1c;padding:14px;border-radius:12px;margin-bottom:12px;color:#ccc">Hola! Me gustó tu perfil 😊 ¿De dónde sos?</div><input id="msg" placeholder="Escribí tu mensaje..."><button class="btn-grande" onclick="alert('Mensaje enviado! Te va a responder pronto.')">ENVIAR</button><button class="cerrar" onclick="cerrarChat()">Volver a perfiles</button></div>
 
 <script>
 function abrir(){document.getElementById('modal').style.display='flex'}
 function cerrar(){document.getElementById('modal').style.display='none'}
+function entrar(){document.getElementById('modal').style.display='none';document.getElementById('inicio').style.display='none';document.getElementById('perfiles').style.display='block';window.scrollTo(0,0)}
+function abrirChat(nombre){document.getElementById('chatNombre').innerText='Chat con '+nombre;document.getElementById('chat').style.display='block'}
+function cerrarChat(){document.getElementById('chat').style.display='none'}
 </script>
 </body>
 </html>
