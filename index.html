@@ -60,4 +60,54 @@ input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;ba
 <div id="buscar">
 <h1 style="font-size:30px">🔍 Buscar</h1><p class="sub">Buscá por nombre o ciudad</p>
 <input id="buscador" placeholder="Ej: Vale, Córdoba, Rosario..." oninput="filtrar()">
-<select><option>Todas las ciudades</option><option>San Francisco</option><option>
+<select><option>Todas las ciudades</option><option>San Francisco</option><option>Córdoba</option><option>Rosario</option><option>Buenos Aires</option></select>
+<select><option>18 a 99 años</option><option>18 a 25</option><option>26 a 35</option><option>36 a 50</option></select>
+<button class="btn-grande" onclick="mostrar('perfiles')">BUSCAR PERFILES</button>
+<p style="text-align:center;color:#888;margin-top:14px">Escribí arriba y te filtra los perfiles.</p>
+</div>
+
+<div id="chats">
+<h1 style="font-size:30px">💬 Mis chats</h1><p class="sub">Tus conversaciones</p>
+<div class="perfil"><div class="foto">👩</div><div><b>Vale, 27</b><p>Hola! Me gustó tu perfil 😊</p><button class="btn-chat" onclick="abrirChat('Vale')">Abrir chat</button></div></div>
+<div class="perfil"><div class="foto">👩</div><div><b>Cami, 31</b><p>¿De dónde sos?</p><button class="btn-chat" onclick="abrirChat('Cami')">Abrir chat</button></div></div>
+</div>
+
+<div id="miperfil">
+<h1 style="font-size:30px">👤 Mi perfil</h1>
+<div style="text-align:center;margin:16px 0"><div style="width:100px;height:100px;border-radius:50%;background:#ff2a7a;display:flex;align-items:center;justify-content:center;font-size:50px;margin:0 auto">😎</div><h2 id="miNombre" style="margin-top:10px">Gabriel</h2><p style="color:#aaa">San Francisco, Córdoba • En línea</p></div>
+<div class="card"><b>Sobre mí</b><p>Busco conocer gente discreta cerca mío. Charlemos.</p></div>
+<button class="btn-grande" onclick="abrirPerfil()">✏️ EDITAR MI PERFIL</button>
+<button class="btn-gris" onclick="abrirConf()">⚙️ CONFIGURACIÓN</button>
+<button class="btn-gris" onclick="location.reload()">🚪 CERRAR SESIÓN</button>
+</div>
+
+<div class="menu" id="menuInf" style="display:none">
+<button id="bPerfiles" class="activo" onclick="mostrar('perfiles')">🏠<br>Perfiles</button>
+<button id="bBuscar" onclick="mostrar('buscar')">🔍<br>Buscar</button>
+<button id="bChats" onclick="mostrar('chats')">💬<br>Chats</button>
+<button id="bMiperfil" onclick="mostrar('miperfil')">👤<br>Mi perfil</button>
+</div>
+
+<div id="modal"><div class="caja"><h2>Creá tu cuenta gratis</h2><p>Para ver perfiles tenés que registrarte.</p><input id="apodo" placeholder="Tu apodo"><input placeholder="Tu email"><input type="password" placeholder="Creá una contraseña"><button class="btn-grande" onclick="entrar()">CREAR MI CUENTA</button><button class="cerrar" onclick="cerrar()">Cerrar</button></div></div>
+
+<div id="modalConf"><div class="caja"><h2>⚙️ Configuración</h2><div class="fila"><span>🔔 Notificaciones</span><span class="switch">✅</span></div><div class="fila"><span>👻 Modo invisible</span><span class="switch">⬜</span></div><div class="fila"><span>🔒 Ocultar mi foto</span><span class="switch">⬜</span></div><div class="fila"><span>📍 Mostrar mi ciudad</span><span class="switch">✅</span></div><div class="fila"><span>🌙 Modo oscuro</span><span class="switch">✅</span></div><button class="btn-grande" onclick="alert('Configuración guardada')">GUARDAR</button><button class="cerrar" onclick="cerrarConf()">Cerrar</button></div></div>
+
+<div id="modalPerfil"><div class="caja"><h2>✏️ Editar mi perfil</h2><input placeholder="Tu apodo"><input placeholder="Tu edad"><input placeholder="Tu ciudad"><input placeholder="Sobre mí..."><button class="btn-grande" onclick="cerrarPerfil()">GUARDAR PERFIL</button><button class="cerrar" onclick="cerrarPerfil()">Cerrar</button></div></div>
+
+<div id="chatPantalla"><h2 id="chatNombre">Chat</h2><div style="background:#1c1c1c;padding:14px;border-radius:12px;margin:14px 0;color:#ccc">Hola! Me gustó tu perfil 😊 ¿De dónde sos?</div><input placeholder="Escribí tu mensaje..."><button class="btn-grande" onclick="alert('Mensaje enviado!')">ENVIAR</button><button class="cerrar" onclick="cerrarChat()">Volver</button></div>
+
+<script>
+function abrir(){document.getElementById('modal').style.display='flex'}
+function cerrar(){document.getElementById('modal').style.display='none'}
+function abrirConf(){document.getElementById('modalConf').style.display='flex'}
+function cerrarConf(){document.getElementById('modalConf').style.display='none'}
+function abrirPerfil(){document.getElementById('modalPerfil').style.display='flex'}
+function cerrarPerfil(){document.getElementById('modalPerfil').style.display='none'}
+function entrar(){var n=document.getElementById('apodo').value;if(n)document.getElementById('miNombre').innerText=n;cerrar();document.getElementById('inicio').style.display='none';document.getElementById('menuInf').style.display='flex';mostrar('perfiles');window.scrollTo(0,0)}
+function mostrar(id){['perfiles','buscar','chats','miperfil'].forEach(function(x){document.getElementById(x).style.display=(x==id?'block':'none')});document.querySelectorAll('.menu button').forEach(function(b){b.classList.remove('activo')});if(id=='perfiles')document.getElementById('bPerfiles').classList.add('activo');if(id=='buscar')document.getElementById('bBuscar').classList.add('activo');if(id=='chats')document.getElementById('bChats').classList.add('activo');if(id=='miperfil')document.getElementById('bMiperfil').classList.add('activo');window.scrollTo(0,0)}
+function filtrar(){var t=document.getElementById('buscador').value.toLowerCase();document.querySelectorAll('#lista .perfil').forEach(function(p){p.style.display=p.innerText.toLowerCase().includes(t)?'flex':'none'});mostrar('perfiles')}
+function abrirChat(nombre){document.getElementById('chatNombre').innerText='Chat con '+nombre;document.getElementById('chatPantalla').style.display='block'}
+function cerrarChat(){document.getElementById('chatPantalla').style.display='none'}
+</script>
+</body>
+</html>
