@@ -3,111 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Citas Discretas</title>
+<title>Citas Discretas - Conocé gente cerca tuyo</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:#fff;padding:20px;padding-bottom:100px}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900}.logo span{color:#ff2a7a}
-.icono{background:#262626;border:0;color:#fff;font-size:20px;width:42px;height:42px;border-radius:50%;cursor:pointer}
-.btn-rosa{background:#ff2a7a;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer}
-h1{font-size:38px;text-align:center;margin-top:30px;line-height:1.1}h1 span{color:#ff2a7a}
-p.sub{text-align:center;color:#ccc;margin:14px 0 20px;line-height:1.5}
-.btn-grande{width:100%;background:#ff2a7a;color:#fff;border:0;padding:18px;border-radius:14px;font-size:19px;font-weight:900;cursor:pointer}
-.btn-gris{width:100%;background:#262626;color:#fff;border:1px solid #444;padding:16px;border-radius:14px;font-size:18px;margin-top:12px;cursor:pointer}
-.paises{text-align:center;color:#777;margin:14px 0 20px}
-.card{background:#1c1c1c;border-radius:16px;padding:18px;margin-bottom:12px}
-#modal,#modalConf,#modalPerfil{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:50}
-.caja{background:#1c1c1c;width:100%;max-width:400px;border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
-.caja h2{font-size:24px;margin-bottom:8px}.caja p{color:#ccc;margin-bottom:12px}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-bottom:10px;font-size:16px}
-.cerrar{background:none;border:0;color:#aaa;font-size:16px;margin-top:10px;width:100%;cursor:pointer}
-.perfil{background:#1c1c1c;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
-.foto{width:64px;height:64px;border-radius:50%;background:#ff2a7a;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.btn-chat{background:#ff2a7a;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:900;margin-top:6px;cursor:pointer}
-#perfiles,#buscar,#chats,#miperfil{display:none}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid #333;z-index:40}
-.menu button{background:none;border:0;color:#aaa;font-size:13px;cursor:pointer}.menu button.activo{color:#ff2a7a;font-weight:900}
-#chatPantalla{display:none;position:fixed;inset:0;background:#111;padding:20px;z-index:60}
-.fila{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #333}
-.switch{font-size:24px}
+body{background:#0b0b0f;color:#fff;padding-bottom:95px}
+.top{background:#ff2a7a;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-size:22px;font-weight:900}.logo small{display:block;font-size:11px;letter-spacing:2px;color:#ffd6e6}
+.topBtn{background:#fff;color:#ff2a7a;border:0;padding:8px 14px;border-radius:999px;font-weight:900;cursor:pointer}
+.barra{background:#1a1a22;padding:12px 14px;text-align:center;color:#ccc;font-size:14px}
+.barra b{color:#4ade80}
+.hero{padding:22px 16px;text-align:center}
+.hero h1{font-size:34px;line-height:1.1}.hero h1 span{color:#ff2a7a}
+.hero p{color:#bbb;margin:12px 0 16px;line-height:1.5}
+.btnG{background:#ff2a7a;color:#fff;border:0;width:100%;padding:17px;border-radius:12px;font-size:19px;font-weight:900;cursor:pointer}
+.btnO{background:transparent;color:#fff;border:1px solid #555;width:100%;padding:14px;border-radius:12px;margin-top:10px;cursor:pointer}
+.filtros{display:flex;gap:8px;overflow:auto;padding:10px 14px}
+.filtros button{background:#222;border:1px solid #444;color:#fff;padding:10px 14px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.filtros button.on{background:#ff2a7a;border-color:#ff2a7a}
+select,input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;margin-bottom:10px;font-size:16px}
+.seccion{padding:4px 14px 14px}
+.tit{font-size:20px;margin:14px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tarjeta{background:#1c1c22;border-radius:14px;overflow:hidden}
+.tarjeta .img{height:150px;background:#333;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
+.enlinea{position:absolute;top:8px;left:8px;background:#22c55e;color:#fff;font-size:11px;padding:4px 8px;border-radius:999px}
+.priv{position:absolute;top:8px;right:8px;background:#000000aa;font-size:11px;padding:4px 8px;border-radius:999px}
+.tarjeta .info{padding:10px}
+.tarjeta b{font-size:16px}.tarjeta p{color:#aaa;font-size:13px;margin:4px 0}
+.btnCh{background:#ff2a7a;color:#fff;border:0;width:100%;padding:10px;border-radius:999px;font-weight:900;margin-top:6px;cursor:pointer}
+.card{background:#1c1c22;border-radius:14px;padding:16px;margin-bottom:12px}
+.card p{color:#bbb;margin-top:6px;line-height:1.5}
+.sala{display:flex;gap:12px;background:#1c1c22;padding:14px;border-radius:14px;margin-bottom:10px;align-items:center}
+.sala .ic{font-size:32px}
+#modal,#modalConf,#modalPerfil,#modalVer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:18px;z-index:50}
+.caja{background:#1c1c22;width:100%;max-width:420px;border-radius:18px;padding:20px;max-height:92vh;overflow:auto}
+.caja h2{font-size:23px;margin-bottom:8px}.caja p{color:#bbb;margin-bottom:12px}
+.cerrar{background:none;border:0;color:#aaa;width:100%;margin-top:10px;font-size:16px;cursor:pointer}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#14141a;display:flex;justify-content:space-around;padding:10px 0 16px;border-top:1px solid #333;z-index:40}
+.menu button{background:none;border:0;color:#aaa;font-size:12px;cursor:pointer}.menu button.on{color:#ff2a7a;font-weight:900}
+#app{display:none}
+.miFoto{width:100px;height:100px;border-radius:50%;background:#ff2a7a;display:flex;align-items:center;justify-content:center;font-size:45px;margin:0 auto;overflow:hidden}.miFoto img{width:100%;height:100%;object-fit:cover}
+.labelFoto{display:block;text-align:center;background:#2a2a33;padding:12px;border-radius:12px;margin:10px 0;cursor:pointer}
+.fila{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #333}
+.muroImg{height:170px;background:#333;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:55px;margin-bottom:10px}
 </style>
 </head>
 <body>
+
 <div id="inicio">
-<header><div class="logo">Citas <span>Discretas</span></div><button class="btn-rosa" onclick="abrir()">Entrar</button></header>
-<h1>Conocé gente<br><span>discreta cerca tuyo</span></h1>
-<p class="sub">Solo mayores de 18. Sin nombre real. Sin que se vea en tu muro.</p>
-<button class="btn-grande" onclick="abrir()">CREAR MI CUENTA GRATIS</button>
-<button class="btn-gris" onclick="abrir()">Ver perfiles sin registrarme</button>
-<div class="paises">Argentina • Chile • Brasil • Perú • Bolivia • Paraguay • Uruguay</div>
-<div class="card"><b>🔒 Privado de verdad</b><p>Usás apodo, ocultás tu foto hasta que vos quieras.</p></div>
-<div class="card"><b>💬 Chat privado</b><p>Hablás adentro de la web, sin dar tu WhatsApp.</p></div>
-<div class="card"><b>📍 Cerca tuyo</b><p>San Francisco, Córdoba, Rosario, Buenos Aires y más.</p></div>
+<div class="top"><div class="logo">CITAS <span style="color:#fff">DISCRETAS</span><small>SOLO +18 • ARGENTINA</small></div><button class="topBtn" onclick="abrir()">ENTRAR</button></div>
+<div class="barra"><b>● 2.348 conectados ahora</b> • 18.420 fotos • 1.204 videos • San Francisco, Córdoba</div>
+<div class="hero">
+<h1>Conocé gente <span>cerca tuyo</span><br>sin vueltas</h1>
+<p>Perfiles reales de tu zona. Ves foto, edad, ciudad y qué busca. Vos elegís con quién hablar.</p>
+<button class="btnG" onclick="abrir()">CREAR MI CUENTA GRATIS</button>
+<button class="btnO" onclick="abrir()">👀 VER PERFILES SIN REGISTRARME</button>
+<p style="color:#777;font-size:13px;margin-top:12px">Sin nombre real • Sin que se vea en tu muro • Borrá tu cuenta cuando quieras</p>
 </div>
-
-<div id="perfiles">
-<header><div class="logo">Citas <span>Discretas</span></div><button class="icono" onclick="abrirConf()">⚙️</button></header>
-<h1 style="font-size:30px;margin-bottom:16px">Perfiles cerca tuyo</h1>
-<div id="lista">
-<div class="perfil" data-nombre="vale"><div class="foto">👩</div><div><b>Vale, 27</b><p>San Francisco, Córdoba • A 2 km • En línea</p><button class="btn-chat" onclick="abrirChat('Vale')">💬 Hablar</button></div></div>
-<div class="perfil" data-nombre="cami"><div class="foto">👩</div><div><b>Cami, 31</b><p>Córdoba Capital • A 45 km • En línea</p><button class="btn-chat" onclick="abrirChat('Cami')">💬 Hablar</button></div></div>
-<div class="perfil" data-nombre="sofi"><div class="foto">👩</div><div><b>Sofi, 24</b><p>Rosario • A 180 km • Hace 5 min</p><button class="btn-chat" onclick="abrirChat('Sofi')">💬 Hablar</button></div></div>
-<div class="perfil" data-nombre="martu"><div class="foto">👩</div><div><b>Martu, 29</b><p>Buenos Aires • A 500 km • En línea</p><button class="btn-chat" onclick="abrirChat('Martu')">💬 Hablar</button></div></div>
-</div>
-</div>
-
-<div id="buscar">
-<h1 style="font-size:30px">🔍 Buscar</h1><p class="sub">Buscá por nombre o ciudad</p>
-<input id="buscador" placeholder="Ej: Vale, Córdoba, Rosario..." oninput="filtrar()">
-<select><option>Todas las ciudades</option><option>San Francisco</option><option>Córdoba</option><option>Rosario</option><option>Buenos Aires</option></select>
-<select><option>18 a 99 años</option><option>18 a 25</option><option>26 a 35</option><option>36 a 50</option></select>
-<button class="btn-grande" onclick="mostrar('perfiles')">BUSCAR PERFILES</button>
-<p style="text-align:center;color:#888;margin-top:14px">Escribí arriba y te filtra los perfiles.</p>
-</div>
-
-<div id="chats">
-<h1 style="font-size:30px">💬 Mis chats</h1><p class="sub">Tus conversaciones</p>
-<div class="perfil"><div class="foto">👩</div><div><b>Vale, 27</b><p>Hola! Me gustó tu perfil 😊</p><button class="btn-chat" onclick="abrirChat('Vale')">Abrir chat</button></div></div>
-<div class="perfil"><div class="foto">👩</div><div><b>Cami, 31</b><p>¿De dónde sos?</p><button class="btn-chat" onclick="abrirChat('Cami')">Abrir chat</button></div></div>
-</div>
-
-<div id="miperfil">
-<h1 style="font-size:30px">👤 Mi perfil</h1>
-<div style="text-align:center;margin:16px 0"><div style="width:100px;height:100px;border-radius:50%;background:#ff2a7a;display:flex;align-items:center;justify-content:center;font-size:50px;margin:0 auto">😎</div><h2 id="miNombre" style="margin-top:10px">Gabriel</h2><p style="color:#aaa">San Francisco, Córdoba • En línea</p></div>
-<div class="card"><b>Sobre mí</b><p>Busco conocer gente discreta cerca mío. Charlemos.</p></div>
-<button class="btn-grande" onclick="abrirPerfil()">✏️ EDITAR MI PERFIL</button>
-<button class="btn-gris" onclick="abrirConf()">⚙️ CONFIGURACIÓN</button>
-<button class="btn-gris" onclick="location.reload()">🚪 CERRAR SESIÓN</button>
-</div>
-
-<div class="menu" id="menuInf" style="display:none">
-<button id="bPerfiles" class="activo" onclick="mostrar('perfiles')">🏠<br>Perfiles</button>
-<button id="bBuscar" onclick="mostrar('buscar')">🔍<br>Buscar</button>
-<button id="bChats" onclick="mostrar('chats')">💬<br>Chats</button>
-<button id="bMiperfil" onclick="mostrar('miperfil')">👤<br>Mi perfil</button>
-</div>
-
-<div id="modal"><div class="caja"><h2>Creá tu cuenta gratis</h2><p>Para ver perfiles tenés que registrarte.</p><input id="apodo" placeholder="Tu apodo"><input placeholder="Tu email"><input type="password" placeholder="Creá una contraseña"><button class="btn-grande" onclick="entrar()">CREAR MI CUENTA</button><button class="cerrar" onclick="cerrar()">Cerrar</button></div></div>
-
-<div id="modalConf"><div class="caja"><h2>⚙️ Configuración</h2><div class="fila"><span>🔔 Notificaciones</span><span class="switch">✅</span></div><div class="fila"><span>👻 Modo invisible</span><span class="switch">⬜</span></div><div class="fila"><span>🔒 Ocultar mi foto</span><span class="switch">⬜</span></div><div class="fila"><span>📍 Mostrar mi ciudad</span><span class="switch">✅</span></div><div class="fila"><span>🌙 Modo oscuro</span><span class="switch">✅</span></div><button class="btn-grande" onclick="alert('Configuración guardada')">GUARDAR</button><button class="cerrar" onclick="cerrarConf()">Cerrar</button></div></div>
-
-<div id="modalPerfil"><div class="caja"><h2>✏️ Editar mi perfil</h2><input placeholder="Tu apodo"><input placeholder="Tu edad"><input placeholder="Tu ciudad"><input placeholder="Sobre mí..."><button class="btn-grande" onclick="cerrarPerfil()">GUARDAR PERFIL</button><button class="cerrar" onclick="cerrarPerfil()">Cerrar</button></div></div>
-
-<div id="chatPantalla"><h2 id="chatNombre">Chat</h2><div style="background:#1c1c1c;padding:14px;border-radius:12px;margin:14px 0;color:#ccc">Hola! Me gustó tu perfil 😊 ¿De dónde sos?</div><input placeholder="Escribí tu mensaje..."><button class="btn-grande" onclick="alert('Mensaje enviado!')">ENVIAR</button><button class="cerrar" onclick="cerrarChat()">Volver</button></div>
-
-<script>
-function abrir(){document.getElementById('modal').style.display='flex'}
-function cerrar(){document.getElementById('modal').style.display='none'}
-function abrirConf(){document.getElementById('modalConf').style.display='flex'}
-function cerrarConf(){document.getElementById('modalConf').style.display='none'}
-function abrirPerfil(){document.getElementById('modalPerfil').style.display='flex'}
-function cerrarPerfil(){document.getElementById('modalPerfil').style.display='none'}
-function entrar(){var n=document.getElementById('apodo').value;if(n)document.getElementById('miNombre').innerText=n;cerrar();document.getElementById('inicio').style.display='none';document.getElementById('menuInf').style.display='flex';mostrar('perfiles');window.scrollTo(0,0)}
-function mostrar(id){['perfiles','buscar','chats','miperfil'].forEach(function(x){document.getElementById(x).style.display=(x==id?'block':'none')});document.querySelectorAll('.menu button').forEach(function(b){b.classList.remove('activo')});if(id=='perfiles')document.getElementById('bPerfiles').classList.add('activo');if(id=='buscar')document.getElementById('bBuscar').classList.add('activo');if(id=='chats')document.getElementById('bChats').classList.add('activo');if(id=='miperfil')document.getElementById('bMiperfil').classList.add('activo');window.scrollTo(0,0)}
-function filtrar(){var t=document.getElementById('buscador').value.toLowerCase();document.querySelectorAll('#lista .perfil').forEach(function(p){p.style.display=p.innerText.toLowerCase().includes(t)?'flex':'none'});mostrar('perfiles')}
-function abrirChat(nombre){document.getElementById('chatNombre').innerText='Chat con '+nombre;document.getElementById('chatPantalla').style.display='block'}
-function cerrarChat(){document.getElementById('chatPantalla').style.display='none'}
-</script>
-</body>
-</html>
+<div class="seccion"><div class="tit">🔥 Conectados ahora cerca tuyo</div>
+<div class="grid">
+<div class="tarjeta"><div class="img">👩<span class="enlinea">● EN LÍNEA</span></div><div class="info"><b>Vale, 27</b><p>San Francisco • A 2 km<br>Busca: charlar y ver qué onda</p><button class="btnCh" onclick="abrir()">💬 HABLAR</button></div></div>
+<div class="tarjeta"><div class="img">👩<span class="enlinea">● EN LÍNEA</span></div><div class="info"><b>Cami, 31</b><p>Córdoba • A 45 km<br>Busca: conocer gente</p><button class="btnCh" onclick="abrir()">💬 HABLAR</button></div></div>
+<div class="tarjeta"><div class="img">👩<span class="priv">🔒
