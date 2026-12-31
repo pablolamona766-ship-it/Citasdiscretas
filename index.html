@@ -2,70 +2,52 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Citas Discretas</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#111;color:#fff}
-header{padding:15px;display:flex;justify-content:space-between;align-items:center;background:#000}
-button{padding:12px 18px;border:0;border-radius:25px;font-weight:bold;cursor:pointer}
-.btn-rosa{background:#ff2e7e;color:#fff}.btn-blanco{background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#222;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:10px}
-.card img{width:100%;height:180px;object-fit:cover}
-.bloqueo{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
-.bloqueo.oculto{display:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:20}
-.modal.open{display:flex}
-.box{background:#222;width:100%;max-width:360px;padding:20px;border-radius:15px}
-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:0}
-#msg{color:#ff9ec4;font-size:14px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900}.logo span{color:#ff2a7a}
+.btn-rosa{background:#ff2a7a;color:#fff;border:0;padding:12px 20px;border-radius:999px;font-weight:900;cursor:pointer}
+h1{font-size:42px;text-align:center;margin-top:40px;line-height:1.1}h1 span{color:#ff2a7a}
+p.sub{text-align:center;color:#ccc;margin:16px 0 22px;line-height:1.5}
+.btn-grande{width:100%;background:#ff2a7a;color:#fff;border:0;padding:18px;border-radius:14px;font-size:19px;font-weight:900;cursor:pointer}
+.btn-gris{width:100%;background:#262626;color:#fff;border:1px solid #444;padding:16px;border-radius:14px;font-size:18px;margin-top:12px;cursor:pointer}
+.paises{text-align:center;color:#777;margin:14px 0 26px}
+.card{background:#1c1c1c;border-radius:16px;padding:18px;margin-bottom:12px}
+.card b{font-size:19px}.card p{color:#ccc;margin-top:4px;line-height:1.4}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px}
+.caja{background:#1c1c1c;width:100%;max-width:400px;border-radius:18px;padding:22px}
+.caja h2{font-size:24px;margin-bottom:8px}.caja p{color:#ccc;margin-bottom:14px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;margin-bottom:10px;font-size:16px}
+.cerrar{background:none;border:0;color:#aaa;font-size:16px;margin-top:10px;width:100%;cursor:pointer}
 </style>
 </head>
 <body>
-<header><b>❤️ Citas Discretas</b><div><button class="btn-blanco" onclick="abrir('login')">Entrar</button> <button class="btn-rosa" onclick="abrir('registro')">Registrar</button></div></header>
+<header><div class="logo">Citas <span>Discretas</span></div><button class="btn-rosa" onclick="abrir()">Entrar</button></header>
+<h1>Conocé gente<br><span>discreta cerca tuyo</span></h1>
+<p class="sub">Solo mayores de 18. Sin nombre real. Sin que se vea en tu muro. Vos elegís con quién hablar.</p>
+<button class="btn-grande" onclick="abrir()">CREAR MI CUENTA GRATIS</button>
+<button class="btn-gris" onclick="abrir()">Ver perfiles sin registrarme</button>
+<div class="paises">Argentina • Chile • Brasil • Perú • Bolivia • Paraguay • Uruguay</div>
+<div class="card"><b>🔒 Privado de verdad</b><p>Usás apodo, ocultás tu foto hasta que vos quieras, y podés borrar tu cuenta en 1 click.</p></div>
+<div class="card"><b>💬 Chat privado</b><p>Hablás adentro de la web, sin dar tu WhatsApp de una.</p></div>
+<div class="card"><b>📍 Cerca tuyo</b><p>Filtrás por ciudad: San Francisco, Córdoba, Rosario, Buenos Aires y más.</p></div>
 
-<div class="grid" id="perfiles"></div>
-
-<div class="bloqueo" id="bloqueo">
-<h1 style="font-size:32px">🔒 Contenido privado</h1>
-<p>Tenés que registrarte gratis para ver los perfiles, fotos y chatear.<br><br>Sin registro no se puede entrar.</p>
-<button class="btn-rosa" style="width:100%;max-width:300px" onclick="abrir('registro')">Registrarme gratis</button><br>
-<button class="btn-blanco" style="width:100%;max-width:300px" onclick="abrir('login')">Ya tengo cuenta - Entrar</button>
-</div>
-
-<div class="modal" id="modal"><div class="box">
-<h2 id="titulo">Registrar</h2>
-<input id="nombre" placeholder="Tu nombre o apodo">
-<input id="email" placeholder="Tu email">
-<input id="pass" type="password" placeholder="Tu contraseña">
-<button class="btn-rosa" style="width:100%" onclick="guardar()">Continuar</button>
-<p id="msg"></p>
-<button onclick="cerrar()" style="background:none;color:#fff;width:100%">Cerrar</button>
+<div id="modal"><div class="caja">
+<h2>Creá tu cuenta gratis</h2>
+<p>Para ver perfiles tenés que registrarte. Es gratis y privado.</p>
+<input placeholder="Tu apodo">
+<input placeholder="Tu email">
+<input type="password" placeholder="Creá una contraseña">
+<button class="btn-grande" onclick="alert('¡Listo! Tu cuenta fue creada. Ahora ya podés ver perfiles.')">CREAR MI CUENTA</button>
+<button class="cerrar" onclick="cerrar()">Cerrar</button>
 </div></div>
 
 <script>
-let modo='registro';
-let perfiles=[
-{name:"Lucía, 28 - Córdoba",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"},
-{name:"Camila, 26 - Córdoba",img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"},
-{name:"Sofía, 31 - Córdoba",img:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400"},
-{name:"Martina, 24 - Córdoba",img:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400"}];
-function mostrar(){
-  let logueado=localStorage.getItem('usuario');
-  document.getElementById('bloqueo').classList.toggle('oculto',!!logueado);
-  document.getElementById('perfiles').innerHTML=perfiles.map(p=>`
-  <div class="card"><img src="${p.img}"><b>${p.name}</b><br><small style="color:#4ade80">● En línea</small><br><button class="btn-rosa" style="margin-top:8px">Chatear</button></div>`).join('');
-}
-function abrir(m){modo=m;document.getElementById('titulo').innerText=m=='registro'?'Crear cuenta gratis':'Entrar';document.getElementById('modal').classList.add('open')}
-function cerrar(){document.getElementById('modal').classList.remove('open')}
-function guardar(){
-  let n=document.getElementById('nombre').value.trim();
-  let e=document.getElementById('email').value.trim();
-  let p=document.getElementById('pass').value;
-  if(!n||!e||!p){document.getElementById('msg').innerText='Completá todos los campos';return}
-  if(modo=='registro'){localStorage.setItem('usuario',n);localStorage.setItem('pass_'+e,p)}
-  else{
-    if(localStorage.getItem('pass_'+e)!==p){document.getElementById('msg').innerText='Email o contraseña incorrectos. Registrate primero.';return}
-    localStorage.setItem('usuario',n||e);
-  }
-  cerrar();mostrar();alert('¡Listo '+n+'! Ya podés ver todo
+function abrir(){document.getElementById('modal').style.display='flex'}
+function cerrar(){document.getElementById('modal').style.display='none'}
+</script>
+</body>
+</html>
